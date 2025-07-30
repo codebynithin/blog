@@ -1,0 +1,33 @@
+import { useEffect } from 'react';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/context/AuthContext';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import Dashboard from '@/components/Dashboard';
+
+const AdminPage = () => {
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push('/');
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isAuthenticated) {
+    return null; // or a loading spinner
+  }
+
+  return (
+    <div className="flex flex-column min-h-screen">
+      <Header />
+      <main className="w-full p-4">
+        <Dashboard />
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default AdminPage;

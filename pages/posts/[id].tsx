@@ -1,0 +1,47 @@
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { getAllPostIds, getPostData } from '@/utils/posts';
+import { GetStaticProps, GetStaticPaths } from 'next';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const paths = getAllPostIds();
+  return {
+    paths,
+    fallback: false,
+  };
+}
+
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+  const postData = await getPostData(params?.id as string);
+  return {
+    props: {
+      postData,
+    },
+  };
+}
+
+type PostData = {
+  title: string;
+  date: string;
+  contentHtml: string;
+}
+
+const Post = ({ postData }: { postData: PostData }) => {
+  return (
+    <div className="flex flex-column min-h-screen">
+      <Header />
+      <main className="flex-grow-1 p-4">
+        <article>
+          <h1 className="text-4xl font-bold mb-2">{postData.title}</h1>
+          <div className="text-color-secondary mb-4">
+            {postData.date}
+          </div>
+          <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
+        </article>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default Post;

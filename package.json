@@ -1,0 +1,46 @@
+{
+  "name": "blog",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "gray-matter": "~4.0.3",
+    "next": "14.2.3",
+    "primeflex": "~4.0.0",
+    "primeicons": "~7.0.0",
+    "primereact": "~10.9.6",
+    "react": "~18",
+    "react-dom": "~18",
+    "remark": "~15.0.1",
+    "remark-html": "~16.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "~20",
+    "@types/react": "~18",
+    "@types/react-dom": "~18",
+    "eslint": "~8.57.1",
+    "eslint-config-next": "14.2.3",
+    "husky": "~4.2.5",
+    "lint-staged": "~11.0.0",
+    "prettier": "~2.3.0",
+    "typescript": "~5"
+  },
+  "lint-staged": {
+    "{server,src}/app/**/*.(tsx|ts|js|jsx)": [
+      "eslint --fix"
+    ],
+    "{server,src}/**/*.(html|scss|json|tsx|ts|js|jsx)": [
+      "prettier --write"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  }
+}
