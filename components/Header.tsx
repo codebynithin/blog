@@ -12,7 +12,7 @@ const Header = () => {
 
   const startContent = (
     <div className="flex align-items-center gap-4">
-      <Link href="/" className="text-2xl font-bold no-underline text-white">
+      <Link href="/" className="text-4xl font-light no-underline text-white">
         Blog by Nithin
       </Link>
       {isAuthenticated ? (

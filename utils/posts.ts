@@ -6,6 +6,13 @@ import html from 'remark-html';
 
 const postsDirectory = path.join(process.cwd(), 'posts');
 
+type PostData = {
+  id: string;
+  contentHtml: string;
+  date: string;
+  title: string;
+};
+
 export function getSortedPostsData() {
   const fileNames = fs.readdirSync(postsDirectory);
   const allPostsData = fileNames.map((fileName) => {
@@ -31,6 +38,7 @@ export function getSortedPostsData() {
 
 export function getAllPostIds() {
   const fileNames = fs.readdirSync(postsDirectory);
+
   return fileNames.map((fileName) => {
     return {
       params: {

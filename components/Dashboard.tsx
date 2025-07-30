@@ -58,20 +58,8 @@ const Dashboard = () => {
 
   return (
     <div>
-      <div className="w-full flex justify-content-between align-items-center">
-        <span className="text-2xl font-light text-gray-800">Dashboard</span>
-        <Button
-          icon="pi pi-plus"
-          rounded
-          severity="success"
-          tooltip="Add Post"
-          tooltipOptions={{ position: 'left' }}
-          onClick={handleAddPost}
-        />
-      </div>
-      <hr className="border-50 my-3" />
       <div>
-        <div className="text-xl font-light text-gray-800 mb-4">Manage Posts</div>
+        <div className="text-xl font-light text-blue-800 mb-4">Manage Posts</div>
         <ul className="p-0">
           {posts.map((post) => (
             <li
@@ -79,7 +67,7 @@ const Dashboard = () => {
               className="border px-4 py-2 mb-2 rounded-lg flex justify-content-between align-items-center"
             >
               <div>
-                <div className="text-lg font-light text-gray-800">{post.title}</div>
+                <div className="text-lg font-light text-blue-800">{post.title}</div>
                 <p className="text-gray-500 text-sm">{post.date}</p>
               </div>
               <div className="flex gap-3">

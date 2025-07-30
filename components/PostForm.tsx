@@ -36,7 +36,7 @@ const PostForm = ({ post, onSave, onClose }: PostFormProps) => {
         <h2 className="text-2xl font-bold mb-4">{post ? 'Edit Post' : 'Add New Post'}</h2>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label className="block text-gray-700 mb-2" htmlFor="title">
+            <label className="block text-blue-900 mb-2" htmlFor="title">
               Title
             </label>
             <input
@@ -48,7 +48,7 @@ const PostForm = ({ post, onSave, onClose }: PostFormProps) => {
             />
           </div>
           <div className="mb-4">
-            <label className="block text-gray-700 mb-2" htmlFor="content">
+            <label className="block text-blue-700 mb-2" htmlFor="content">
               Content (Markdown)
             </label>
             <textarea
@@ -63,7 +63,7 @@ const PostForm = ({ post, onSave, onClose }: PostFormProps) => {
             <button
               type="button"
               onClick={onClose}
-              className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded mr-2"
+              className="bg-gray-300 hover:bg-gray-400 text-blue-800 font-bold py-2 px-4 rounded mr-2"
             >
               Cancel
             </button>
