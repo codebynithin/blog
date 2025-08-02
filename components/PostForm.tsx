@@ -1,3 +1,4 @@
+import { Button } from 'primereact/button';
 import { useState, useEffect } from 'react';
 
 interface PostFormProps {
@@ -14,6 +15,7 @@ interface PostFormProps {
 const PostForm = ({ post, onSave, onClose }: PostFormProps) => {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [image, setImage] = useState<File | null>(null);
 
   useEffect(() => {
     if (post) {
@@ -27,13 +29,24 @@ const PostForm = ({ post, onSave, onClose }: PostFormProps) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSave({ ...post, title, content });
+    const formData = new FormData();
+    formData.append('title', title);
+    formData.append('content', content);
+    if (post?.id) {
+      formData.append('id', post.id);
+    }
+    if (image) {
+      formData.append('image', image);
+    }
+    onSave(formData);
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-      <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-2xl">
-        <h2 className="text-2xl font-bold mb-4">{post ? 'Edit Post' : 'Add New Post'}</h2>
+    <div className="inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+      <div className="bg-white px-4 py-2 rounded-lg shadow-lg w-full max-w-2xl">
+        <h2 className="text-2xl font-bold mb-4 text-blue-800">
+          {post ? 'Edit Post' : 'Add New Post'}
+        </h2>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-blue-900 mb-2" htmlFor="title">
@@ -44,7 +57,25 @@ const PostForm = ({ post, onSave, onClose }: PostFormProps) => {
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg"
+              className="w-full p-2 border rounded-lg"
+            />
+          </div>
+          <div className="mb-4">
+            <label className="block text-blue-700 mb-2" htmlFor="image">
+              Image
+            </label>
+            <Button
+              icon="pi pi-upload"
+              label="Upload Image"
+              disabled={!title}
+              onClick={() => document.getElementById('image')?.click()}
+            />
+            <input
+              type="file"
+              id="image"
+              accept="image/*"
+              onChange={(e) => setImage(e.target.files ? e.target.files[0] : null)}
+              className="w-full p-2 border rounded-lg hidden"
             />
           </div>
           <div className="mb-4">
@@ -59,20 +90,9 @@ const PostForm = ({ post, onSave, onClose }: PostFormProps) => {
               rows={10}
             />
           </div>
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={onClose}
-              className="bg-gray-300 hover:bg-gray-400 text-blue-800 font-bold py-2 px-4 rounded mr-2"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-            >
-              Save
-            </button>
+          <div className="flex justify-content-end gap-2">
+            <Button label="Cancel" icon="pi pi-times" className="mb-4" outlined onClick={onClose} />
+            <Button type="submit" label="Save" icon="pi pi-check" className="mb-4" />
           </div>
         </form>
       </div>

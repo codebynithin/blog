@@ -4,6 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Dashboard from '@/components/Dashboard';
+import Meta from '../components/Meta';
 
 const AdminPage = () => {
   const { isAuthenticated } = useAuth();
@@ -21,6 +22,7 @@ const AdminPage = () => {
 
   return (
     <div className="flex flex-column min-h-screen">
+      <Meta title="Blog by Nithin: Admin" description="Blog by Nithin: Admin" />
       <Header />
       <main className="w-full p-4">
         <Dashboard />

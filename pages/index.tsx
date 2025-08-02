@@ -1,13 +1,14 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getSortedPostsData } from '@/utils/posts';
-import Head from 'next/head';
+import Meta from '@/components/Meta';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Card } from 'primereact/card';
 import { useRouter } from 'next/router';
 
 export async function getStaticProps() {
-  const allPostsData = getSortedPostsData();
+  const allPostsData = await getSortedPostsData();
   return {
     props: {
       allPostsData,
@@ -27,19 +28,28 @@ const HomePage = ({ allPostsData }: { allPostsData: PostData[] }) => {
 
   return (
     <div className="flex flex-column min-h-screen">
-      <Head>
-        <title>Blog by Nithin</title>
-        <meta name="description" content="Blog by Nithin" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.png" />
-      </Head>
+      <Meta title="Blog by Nithin" description="Blog by Nithin" />
       <Header />
       <main className="flex-grow-1 p-4">
         <div className="w-full grid align-items-start justify-content-start">
           {allPostsData.map(({ id, date, title, contentHtml }) => {
-            const cardTitle = <div className="text-xl font-light text-blue-800 p-3">{title}</div>;
-            const cardSubTitle = <div className="text-sm font-light px-3 pb-3">{date}</div>;
-            const cardHeader = <img src={`/images/${id}.png`} alt={title} className="w-full" />;
+            const cardTitle = (
+              <div className="flex align-items-center white-space-nowrap overflow-hidden text-xl font-light text-blue-800 px-3">
+                {title}
+              </div>
+            );
+            const cardSubTitle = (
+              <div className="text-sm font-light text-gray-500 px-3 py-0">{date}</div>
+            );
+            const cardHeader = (
+              <Image
+                src={`/images/thumb/${id}.png`}
+                alt={title}
+                width={1600}
+                height={900}
+                layout="responsive"
+              />
+            );
 
             return (
               <div key={id} className="col-4">
@@ -48,10 +58,13 @@ const HomePage = ({ allPostsData }: { allPostsData: PostData[] }) => {
                   subTitle={cardSubTitle}
                   header={cardHeader}
                   unstyled={true}
-                  className="border-1 border-300 border-round cursor-pointer overflow-hidden hover:bg-gray-50"
+                  className="blog-wrapper border-1 border-300 border-round-xl cursor-pointer overflow-hidden hover:bg-gray-50"
                   onClick={() => router.push(`/posts/${id}`)}
                 >
-                  <p dangerouslySetInnerHTML={{ __html: contentHtml }} />
+                  <div
+                    className="prose p-3 overflow-hidden h-120"
+                    dangerouslySetInnerHTML={{ __html: contentHtml }}
+                  />
                 </Card>
               </div>
             );

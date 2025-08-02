@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
 import PostForm from './PostForm';
 import { Button } from 'primereact/button';
 import { Tooltip } from 'primereact/tooltip';
@@ -11,6 +12,7 @@ interface Post {
 }
 
 const Dashboard = () => {
+  const router = useRouter();
   const [posts, setPosts] = useState<Post[]>([]);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
@@ -30,11 +32,6 @@ const Dashboard = () => {
     setIsFormOpen(true);
   };
 
-  const handleEditPost = (post: Post) => {
-    setSelectedPost(post);
-    setIsFormOpen(true);
-  };
-
   const handleDeletePost = async (id: string) => {
     if (window.confirm('Are you sure you want to delete this post?')) {
       await fetch(`/api/posts/${id}`, { method: 'DELETE' });
@@ -42,14 +39,10 @@ const Dashboard = () => {
     }
   };
 
-  const handleSavePost = async (postData: any) => {
-    const method = postData.id ? 'PUT' : 'POST';
-    const url = postData.id ? `/api/posts/${postData.id}` : '/api/posts';
-
-    await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(postData),
+  const handleSavePost = async (formData: FormData) => {
+    await fetch('/api/posts', {
+      method: 'POST',
+      body: formData,
     });
 
     setIsFormOpen(false);
@@ -59,7 +52,10 @@ const Dashboard = () => {
   return (
     <div>
       <div>
-        <div className="text-xl font-light text-blue-800 mb-4">Manage Posts</div>
+        <div className="flex justify-content-between align-items-center mb-4">
+          <div className="text-xl font-light text-blue-800">Manage Posts</div>
+          <Button label="Create Post" icon="pi pi-plus" onClick={handleAddPost} />
+        </div>
         <ul className="p-0">
           {posts.map((post) => (
             <li
@@ -77,7 +73,7 @@ const Dashboard = () => {
                   severity="warning"
                   tooltip="Edit Post"
                   tooltipOptions={{ position: 'left' }}
-                  onClick={() => handleEditPost(post)}
+                  onClick={() => router.push(`/admin/edit/${post.id}`)}
                 ></Button>
                 <Button
                   icon="pi pi-trash"
