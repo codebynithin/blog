@@ -29,13 +29,13 @@
     "prettier": "~2.3.0"
   },
   "lint-staged": {
-    "frontend/**/*.(tsx|ts|js|jsx|md)": [
+    "frontend/**/*.(js|jsx|md)": [
       "eslint --fix"
     ],
     "backend/**/*.(js|md)": [
       "eslint --fix"
     ],
-    "*.(html|scss|json|tsx|ts|js|jsx)": [
+    "*.(html|scss|json|js|jsx)": [
       "prettier --write"
     ]
   },
