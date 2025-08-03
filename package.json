@@ -1,39 +1,38 @@
 {
   "name": "blog",
-  "version": "0.1.0",
   "private": true,
+  "version": "1.0.0",
+  "description": "Blog By Nithin",
+  "author": "Nithin V<mails2nithin@gmail.com>",
+  "license": "ISC",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "node backend/server.js",
+    "start:dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "nodemon backend/server.js",
+    "client:dev": "npm run dev --prefix frontend"
   },
   "dependencies": {
-    "formidable": "^3.5.4",
-    "gray-matter": "~4.0.3",
-    "next": "14.2.3",
-    "primeflex": "~4.0.0",
-    "primeicons": "~7.0.0",
-    "primereact": "~10.9.6",
-    "react": "~18",
-    "react-dom": "~18",
-    "remark": "~15.0.1",
-    "remark-html": "~16.0.1"
+    "react": "~19.1.0",
+    "react-dom": "~19.1.0"
   },
   "devDependencies": {
-    "@types/formidable": "^3.4.5",
-    "@types/node": "~20",
-    "@types/react": "~18",
-    "@types/react-dom": "~18",
-    "eslint": "~8",
-    "eslint-config-next": "14.2.3",
-    "husky": "~4.2.5",
+    "@typescript-eslint/eslint-plugin": "~7.0.0",
+    "@typescript-eslint/parser": "~7.0.0",
+    "concurrently": "~9.2.0",
+    "eslint": "~8.57.0",
+    "eslint-plugin-markdown": "~5.0.0",
+    "eslint-plugin-react": "~7.37.5",
+    "globals": "~16.3.0",
+    "husky": "~4.3.8",
     "lint-staged": "~11.0.0",
-    "prettier": "~2.3.0",
-    "typescript": "~5"
+    "nodemon": "~3.1.10",
+    "prettier": "~2.3.0"
   },
   "lint-staged": {
-    "*.(tsx|ts|js|jsx)": [
+    "frontend/**/*.(tsx|ts|js|jsx|md)": [
+      "eslint --fix"
+    ],
+    "backend/**/*.(js|md)": [
       "eslint --fix"
     ],
     "*.(html|scss|json|tsx|ts|js|jsx)": [
