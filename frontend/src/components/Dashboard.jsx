@@ -22,8 +22,10 @@ const Dashboard = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-start p-4 gap-4 items-center border-b border-gray-200">
-        <div className="title text-gray-800 text-3xl font-light">Blogs</div>
-        <div className="add-blog ml-auto">
+        <div className="title text-gray-800 text-3xl font-light mr-auto">
+          Blogs
+        </div>
+        <div className="add-blog">
           <button className="py-2 px-4 bg-gray-800 text-white rounded hover:bg-gray-600">
             <Plus />
           </button>
