@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import './App.scss';
 import Dashboard from './components/Dashboard';
 
 function App() {
@@ -37,14 +36,14 @@ function App() {
   }, []);
 
   return (
-    <div className="app-container">
+    <div className="flex flex-col min-h-screen">
       <Header
         user={user}
         onLoginSuccess={handleLoginSuccess}
         onLogout={handleLogout}
       />
       <main className="flex-1">
-        <Dashboard />
+        <Dashboard user={user} />
       </main>
       <Footer />
     </div>

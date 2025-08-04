@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
-      port: Number(env.PORT) || 3000,
+      port: Number(env.APP_PORT) || 3000,
     },
   };
 });
