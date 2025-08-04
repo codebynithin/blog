@@ -1,17 +1,24 @@
 const express = require('express');
+const dotenv = require('dotenv');
+const path = require('path');
+const connectDB = require('./config/db');
 const cors = require('cors');
+const swaggerConfig = require('./config/swagger');
 const app = express();
-const PORT = process.env.PORT || 5000;
+
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+connectDB();
+
+const PORT = process.env.PORT;
 const authRoutes = require('./routes/authRoutes');
+const blogRoutes = require('./routes/blogRoutes');
 
 app.use(cors());
 app.use(express.json());
-app.use('/api/auth', authRoutes);
-
-app.get('/api', (req, res) => {
-  res.send('API is running...');
-});
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/blog', blogRoutes);
+app.use('/api/v1', swaggerConfig.serve, swaggerConfig.setup);
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log('Server running...');
 });

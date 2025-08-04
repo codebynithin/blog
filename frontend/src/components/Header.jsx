@@ -8,7 +8,7 @@ const Header = ({ user, onLoginSuccess, onLogout }) => {
   const [isDropdownOpen, setDropdownOpen] = useState(false);
 
   return (
-    <header className="bg-gray-800 text-white flex justify-between items-center py-4 px-8">
+    <header className="bg-gray-800 text-white flex justify-between items-center p-4">
       <div className="text-2xl font-bold">Blog By Nithin</div>
       <nav>
         <ul className="flex gap-4">
@@ -58,7 +58,10 @@ const Header = ({ user, onLoginSuccess, onLogout }) => {
         </ul>
       </nav>
       {isLoginOpen && (
-        <LoginOverlay onClose={() => setLoginOpen(false)} onLoginSuccess={onLoginSuccess} />
+        <LoginOverlay
+          onClose={() => setLoginOpen(false)}
+          onLoginSuccess={onLoginSuccess}
+        />
       )}
     </header>
   );

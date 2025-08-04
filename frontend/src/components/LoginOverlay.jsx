@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import authService from '../services/auth.service';
 
 const LoginOverlay = ({ onClose, onLoginSuccess }) => {
   const [email, setEmail] = useState('');
@@ -13,21 +14,10 @@ const LoginOverlay = ({ onClose, onLoginSuccess }) => {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password }),
-      });
+      const user = await authService.auth(email, password);
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Something went wrong');
-      }
-
-      onLoginSuccess(data);
+      localStorage.setItem('user', JSON.stringify(user));
+      onLoginSuccess(user);
       onClose();
     } catch (err) {
       setError(err.message);
