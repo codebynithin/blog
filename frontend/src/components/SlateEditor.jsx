@@ -1,10 +1,14 @@
-// src/components/SlateEditor.jsx
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import PropTypes from 'prop-types';
+import { Bold, Italic, Underline } from 'lucide-react';
+import MarkdownIt from 'markdown-it';
 
 export default function SlateEditor({ value, onChange }) {
   const [text, setText] = useState(value || '');
   const editorRef = useRef(null);
+
+  // Initialize markdown-it parser
+  const md = useMemo(() => new MarkdownIt(), []);
 
   useEffect(() => {
     if (value !== text) {
@@ -14,7 +18,9 @@ export default function SlateEditor({ value, onChange }) {
 
   const handleTextChange = (e) => {
     const newValue = e.target.value;
+
     setText(newValue);
+
     if (onChange) {
       onChange(newValue);
     }
@@ -22,6 +28,7 @@ export default function SlateEditor({ value, onChange }) {
 
   const applyFormatting = (format) => {
     const textarea = editorRef.current;
+
     if (!textarea) return;
 
     const start = textarea.selectionStart;
@@ -29,35 +36,63 @@ export default function SlateEditor({ value, onChange }) {
     const selectedText = textarea.value.substring(start, end);
 
     let formattedText = '';
+
     switch (format) {
-      case 'bold':
-        formattedText = `**${selectedText}**`;
+      case 'bold': {
+        if (selectedText.startsWith('**') && selectedText.endsWith('**')) {
+          formattedText = selectedText.substring(2, selectedText.length - 2);
+        } else {
+          formattedText = `**${selectedText}**`;
+        }
+
         break;
-      case 'italic':
-        formattedText = `*${selectedText}*`;
+      }
+
+      case 'italic': {
+        if (selectedText.startsWith('*') && selectedText.endsWith('*')) {
+          formattedText = selectedText.substring(1, selectedText.length - 1);
+        } else {
+          formattedText = `*${selectedText}*`;
+        }
+
         break;
-      case 'underline':
-        formattedText = `_${selectedText}_`;
+      }
+
+      case 'underline': {
+        if (
+          selectedText.startsWith('<ins>') &&
+          selectedText.endsWith('</ins>')
+        ) {
+          formattedText = selectedText.substring(5, selectedText.length - 6);
+        } else {
+          formattedText = `<ins>${selectedText}</ins>`;
+        }
+
         break;
-      default:
+      }
+
+      default: {
         formattedText = selectedText;
+      }
     }
 
-    const newText =
-      textarea.value.substring(0, start) +
-      formattedText +
-      textarea.value.substring(end);
+    const newText = `${textarea.value.substring(
+      0,
+      start,
+    )}${formattedText}${textarea.value.substring(end)}`;
+
     setText(newText);
+
     if (onChange) {
       onChange(newText);
     }
 
-    // Reset focus and selection
     setTimeout(() => {
       textarea.focus();
       textarea.setSelectionRange(start, start + formattedText.length);
     }, 0);
   };
+
   return (
     <div className="border p-2 w-full">
       <div className="toolbar mb-2 flex gap-2">
@@ -69,7 +104,7 @@ export default function SlateEditor({ value, onChange }) {
             applyFormatting('bold');
           }}
         >
-          B
+          <Bold />
         </button>
         <button
           type="button"
@@ -79,7 +114,7 @@ export default function SlateEditor({ value, onChange }) {
             applyFormatting('italic');
           }}
         >
-          <i>I</i>
+          <Italic />
         </button>
         <button
           type="button"
@@ -89,17 +124,25 @@ export default function SlateEditor({ value, onChange }) {
             applyFormatting('underline');
           }}
         >
-          <span className="underline">U</span>
+          <Underline />
         </button>
       </div>
       <textarea
         ref={editorRef}
-        className="editor-content p-2 min-h-[150px] w-full border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+        className="editor-content p-2 min-h-[240px] w-full border border-gray-300 rounded focus:outline-none focus:border-blue-500"
         value={text}
         onChange={handleTextChange}
         placeholder="Write here..."
         rows={6}
       />
+
+      <div className="preview mt-2">
+        <h3 className="text-sm font-medium mb-1">Preview</h3>
+        <div
+          className="preview-content min-h-[240px] p-2 border border-gray-300 rounded prose prose-sm max-w-none"
+          dangerouslySetInnerHTML={{ __html: md.render(text) }}
+        />
+      </div>
     </div>
   );
 }
@@ -111,5 +154,6 @@ SlateEditor.propTypes = {
 
 SlateEditor.defaultProps = {
   value: '',
+
   onChange: () => {},
 };

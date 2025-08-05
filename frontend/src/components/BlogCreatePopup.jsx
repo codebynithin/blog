@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import authService from '../services/auth.service';
 import SlateEditor from './SlateEditor';
+import blogService from '../services/blog.service';
 
 const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
   const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
+  const [content, setContent] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -16,7 +16,7 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
 
     try {
       // Description is already HTML from our editor
-      const user = await authService.auth(title, description);
+      const user = await blogService.createBlog({ title, content });
 
       localStorage.setItem('user', JSON.stringify(user));
       onBlogCreateSuccess(user);
@@ -47,11 +47,11 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
           {/* <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded mt-1"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
               required
             /> */}
-          <SlateEditor value={description} onChange={setDescription} />
+          <SlateEditor value={content} onChange={setContent} />
         </div>
         <div className="flex justify-end gap-4">
           <button

@@ -1,4 +1,5 @@
 import { apiFetch } from './http';
+import authService from './auth.service';
 
 async function getBlogs() {
   const response = await apiFetch('blog', {
@@ -35,6 +36,8 @@ async function getBlogById(id) {
 }
 
 async function createBlog(data) {
+  const user = authService.getUser();
+  data.author = { id: user.id, name: user.name };
   const response = await apiFetch(`blog`, {
     method: 'POST',
     headers: {

@@ -1,13 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import blogService from '../services/blog.service';
 import { Grid2x2, List, Plus } from 'lucide-react';
 import PropTypes from 'prop-types';
 import BlogCreatePopup from './BlogCreatePopup';
+import MarkdownIt from 'markdown-it';
 
 const Dashboard = ({ user, onBlogCreateSuccess }) => {
   const [blogs, setBlogs] = useState([]);
   const [view, setView] = useState('grid');
   const [isBlogCreateOpen, setBlogCreateOpen] = useState(false);
+
+  // Initialize markdown-it parser
+  const md = useMemo(() => new MarkdownIt(), []);
 
   useEffect(() => {
     async function fetchBlogs() {
@@ -79,7 +83,10 @@ const Dashboard = ({ user, onBlogCreateSuccess }) => {
           {blogs.map((blog) => (
             <div key={blog._id} className="bg-white p-8 rounded-lg text-black">
               <h2 className="text-2xl font-bold mb-4">{blog.title}</h2>
-              <p className="text-gray-600">{blog.description}</p>
+              <div
+                className="prose prose-sm max-w-none"
+                dangerouslySetInnerHTML={{ __html: md.render(blog.content) }}
+              />
             </div>
           ))}
         </div>

@@ -6,7 +6,7 @@ const createBlog = async (req, res) => {
   try {
     const blog = await Blog.create({ title, content, author });
 
-    res.status(201).json(blog);
+    res.status(201).json(formatBlogData(blog));
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
   }
@@ -77,6 +77,17 @@ const deleteBlog = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
   }
+};
+
+const formatBlogData = (blog) => {
+  return {
+    id: blog._id,
+    title: blog.title,
+    content: blog.content,
+    author: blog.author,
+    createdAt: blog.createdAt,
+    updatedAt: blog.updatedAt,
+  };
 };
 
 module.exports = { createBlog, getBlogs, getBlog, updateBlog, deleteBlog };

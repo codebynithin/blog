@@ -1,3 +1,12 @@
+import authService from './auth.service';
+
+const noAuthUrls = [
+  { url: 'auth/login', method: 'POST' },
+  { url: 'auth/register', method: 'POST' },
+  { url: 'auth/forgot-password', method: 'POST' },
+  { url: 'blog', method: 'GET' },
+];
+
 export function apiFetch(input, init) {
   let url;
 
@@ -35,6 +44,17 @@ export function apiFetch(input, init) {
     url.startsWith('/api/v1')
   ) {
     url = `http://localhost:5000${url}`;
+  }
+
+  const isNoAuthUrl = noAuthUrls.some(
+    (noAuthUrl) => noAuthUrl.url === url && noAuthUrl.method === init.method,
+  );
+
+  if (!isNoAuthUrl) {
+    init.headers = {
+      ...init.headers,
+      Authorization: `Bearer ${authService.getUserToken()}`,
+    };
   }
 
   return fetch(url, init);
