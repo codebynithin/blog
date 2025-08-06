@@ -5,3 +5,13 @@
 .editor-content {
   resize: none;
 }
+
+.blog-item .icon {
+  opacity: 0;
+}
+
+.blog-item:hover .icon,
+.blog-item:focus .icon,
+.blog-item:focus-within .icon {
+  opacity: 1;
+}

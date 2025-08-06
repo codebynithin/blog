@@ -27,7 +27,7 @@ const LoginOverlay = ({ onClose, onLoginSuccess }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
       <div className="bg-white p-8 rounded-lg text-black">
         <h2 className="text-2xl font-bold mb-4">Login</h2>
         {error && <p className="text-red-500 mb-4">{error}</p>}
@@ -62,7 +62,7 @@ const LoginOverlay = ({ onClose, onLoginSuccess }) => {
             </button>
             <button
               type="submit"
-              className="py-2 px-4 bg-blue-500 text-white rounded hover:bg-blue-600"
+              className="py-2 px-4 bg-gray-800 text-white rounded hover:bg-gray-900"
               disabled={loading}
             >
               Login

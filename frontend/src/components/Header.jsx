@@ -23,7 +23,7 @@ const Header = ({ user, onLoginSuccess, onLogout }) => {
                 </button>
                 {isDropdownOpen && (
                   <div
-                    className="fixed inset-0 bg-black bg-opacity-0 top-9 right-6"
+                    className="fixed inset-0 bg-black bg-opacity-0 top-9 right-6 z-50"
                     onClick={() => setDropdownOpen(false)}
                   >
                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 text-black">

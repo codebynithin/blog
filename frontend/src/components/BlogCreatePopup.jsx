@@ -29,7 +29,7 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
   };
 
   return (
-    <div className="min-w-xs bg-white py-2 px-6 rounded-lg text-black">
+    <div className="min-w-xs bg-white py-2 px-6 rounded-lg text-black z">
       {error && <p className="text-red-500 mb-4">{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
@@ -44,13 +44,6 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
         </div>
         <div className="mb-4">
           <label className="block text-gray-700">Description</label>
-          {/* <input
-              type="text"
-              className="w-full p-2 border border-gray-300 rounded mt-1"
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              required
-            /> */}
           <SlateEditor value={content} onChange={setContent} />
         </div>
         <div className="flex justify-end gap-4">
@@ -63,7 +56,7 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
           </button>
           <button
             type="submit"
-            className="py-2 px-4 bg-blue-500 text-white rounded hover:bg-blue-600"
+            className="py-2 px-4 bg-gray-800 text-white rounded hover:bg-gray-900"
             disabled={loading}
           >
             Create

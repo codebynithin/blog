@@ -4,6 +4,7 @@ const {
   loginUser,
   forgotPassword,
   verifyEmail,
+  refreshToken,
 } = require('../controllers/authController');
 const router = express.Router();
 
@@ -206,5 +207,32 @@ router.post('/forgot-password', forgotPassword);
  *         description: Server error
  */
 router.get('/verify-email/:token', verifyEmail);
+
+/**
+ * @swagger
+ * /api/v1/auth/refresh-token:
+ *   post:
+ *     summary: Delete current token and generate a new token
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Token refreshed successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 token:
+ *                   type: string
+ *       401:
+ *         description: Invalid or expired token
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Server error
+ */
+router.post('/refresh-token', refreshToken);
 
 module.exports = router;

@@ -7,7 +7,7 @@ const noAuthUrls = [
   { url: 'blog', method: 'GET' },
 ];
 
-export function apiFetch(input, init) {
+export async function apiFetch(input, init) {
   let url;
 
   if (typeof input === 'string') {
@@ -46,15 +46,33 @@ export function apiFetch(input, init) {
     url = `http://localhost:5000${url}`;
   }
 
-  const isNoAuthUrl = noAuthUrls.some(
-    (noAuthUrl) => noAuthUrl.url === url && noAuthUrl.method === init.method,
-  );
+  const isNoAuthUrl = noAuthUrls.some((noAuthUrl) => {
+    // For string URLs, check if the input matches the noAuthUrl
+    if (typeof input === 'string') {
+      return input === noAuthUrl.url && init?.method === noAuthUrl.method;
+    }
+    // For Request objects, check the URL and method
+    return url === noAuthUrl.url && init?.method === noAuthUrl.method;
+  });
 
-  if (!isNoAuthUrl) {
-    init.headers = {
-      ...init.headers,
-      Authorization: `Bearer ${authService.getUserToken()}`,
-    };
+  // Skip token refresh for auth-related endpoints to avoid circular dependencies
+  if (!isNoAuthUrl && input !== 'auth/refresh-token') {
+    const token = await authService.getAuthToken();
+    if (token) {
+      init.headers = {
+        ...init.headers,
+        Authorization: `Bearer ${token}`,
+      };
+    }
+  } else if (!isNoAuthUrl) {
+    // For refresh-token endpoint, use the current token without checking expiration
+    const token = authService.getUserToken();
+    if (token) {
+      init.headers = {
+        ...init.headers,
+        Authorization: `Bearer ${token}`,
+      };
+    }
   }
 
   return fetch(url, init);

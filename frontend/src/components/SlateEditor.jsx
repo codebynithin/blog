@@ -129,7 +129,7 @@ export default function SlateEditor({ value, onChange }) {
       </div>
       <textarea
         ref={editorRef}
-        className="editor-content p-2 min-h-[240px] w-full border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+        className="editor-content p-2 min-h-[240px] w-full border border-gray-300 rounded focus:outline-none focus:border-gray-800"
         value={text}
         onChange={handleTextChange}
         placeholder="Write here..."

@@ -9,7 +9,7 @@ const generateToken = (data) => {
 };
 
 const registerUser = async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, avatar } = req.body;
 
   try {
     const salt = await bcrypt.genSalt(10);
@@ -20,22 +20,19 @@ const registerUser = async (req, res) => {
       {
         name,
         email,
+        avatar,
         password: hashedPassword,
       },
       { upsert: true, new: true },
     );
 
     user.emailVerificationToken = verificationToken;
-    user.emailVerificationTokenExpires = Date.now() + 3600000;
+    user.emailVerificationTokenExpires = new Date(
+      Date.now() + 3600000,
+    ).toISOString();
     await user.save();
 
-    res.status(201).json({
-      id: user._id,
-      name: user.name,
-      email: user.email,
-      token: generateToken(user._id),
-      verificationToken,
-    });
+    res.status(201).json({ id: user._id });
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
   }
@@ -54,7 +51,7 @@ const loginUser = async (req, res) => {
           .json({ message: 'Please verify your email to log in.' });
       }
 
-      const { _id, name, email } = user;
+      const { _id, name, email, avatar } = user;
       const at = new Date().toISOString();
       const token = generateToken({ id: _id });
 
@@ -63,6 +60,7 @@ const loginUser = async (req, res) => {
         name,
         email,
         token,
+        avatar,
         createdAt: at,
         updatedAt: at,
         ttl: 1800000,
@@ -88,7 +86,9 @@ const forgotPassword = async (req, res) => {
     const resetToken = crypto.randomBytes(20).toString('hex');
 
     user.passwordResetToken = resetToken;
-    user.passwordResetTokenExpires = Date.now() + 3600000;
+    user.passwordResetTokenExpires = new Date(
+      Date.now() + 3600000,
+    ).toISOString();
 
     await user.save();
     res.status(200).json({
@@ -122,4 +122,46 @@ const verifyEmail = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser, forgotPassword, verifyEmail };
+const refreshToken = async (req, res) => {
+  try {
+    // Get the token from the authorization header
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ message: 'No token provided' });
+    }
+
+    const token = authHeader.split(' ')[1];
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.id;
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    const { _id } = user;
+    const newToken = generateToken({ id: _id });
+
+    res.json({
+      token: newToken,
+    });
+  } catch (error) {
+    if (
+      error.name === 'JsonWebTokenError' ||
+      error.name === 'TokenExpiredError'
+    ) {
+      return res.status(401).json({ message: 'Invalid or expired token' });
+    }
+
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+module.exports = {
+  registerUser,
+  loginUser,
+  forgotPassword,
+  verifyEmail,
+  refreshToken,
+};
