@@ -86,6 +86,7 @@ const formatBlogData = (blog) => {
     content: blog.content,
     author: blog.author,
     createdAt: blog.createdAt,
+    updatedAt: blog.updatedAt,
     banner: blog.banner,
   };
 };

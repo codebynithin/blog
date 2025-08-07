@@ -49,7 +49,9 @@ export async function apiFetch(input, init) {
   const isNoAuthUrl = noAuthUrls.some((noAuthUrl) => {
     // For string URLs, check if the input matches the noAuthUrl
     if (typeof input === 'string') {
-      return input === noAuthUrl.url && init?.method === noAuthUrl.method;
+      return (
+        input.startsWith(noAuthUrl.url) && init?.method === noAuthUrl.method
+      );
     }
     // For Request objects, check the URL and method
     return url === noAuthUrl.url && init?.method === noAuthUrl.method;

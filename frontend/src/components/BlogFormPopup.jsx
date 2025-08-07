@@ -3,9 +3,10 @@ import PropTypes from 'prop-types';
 import SlateEditor from './SlateEditor';
 import blogService from '../services/blog.service';
 
-const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
+const BlogFormPopup = ({ onClose, onSuccess, blog = null }) => {
+  const isEditMode = !!blog;
+  const [title, setTitle] = useState(isEditMode ? blog.title : '');
+  const [content, setContent] = useState(isEditMode ? blog.content : '');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -15,11 +16,16 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
     setError('');
 
     try {
-      // Description is already HTML from our editor
-      const user = await blogService.createBlog({ title, content });
+      let user;
+
+      if (isEditMode) {
+        user = await blogService.updateBlog(blog.id, { title, content });
+      } else {
+        user = await blogService.createBlog({ title, content });
+      }
 
       localStorage.setItem('user', JSON.stringify(user));
-      onBlogCreateSuccess(user);
+      onSuccess(user);
       onClose();
     } catch (err) {
       setError(err.message);
@@ -29,7 +35,7 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
   };
 
   return (
-    <div className="min-w-xs bg-white py-2 px-6 rounded-lg text-black z">
+    <div className="min-w-xs bg-white py-2 px-6 rounded-lg text-black">
       {error && <p className="text-red-500 mb-4">{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="mb-4">
@@ -59,7 +65,7 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
             className="py-2 px-4 bg-gray-800 text-white rounded hover:bg-gray-900"
             disabled={loading}
           >
-            Create
+            {isEditMode ? 'Update' : 'Create'}
           </button>
         </div>
       </form>
@@ -67,9 +73,14 @@ const BlogCreatePopup = ({ onClose, onBlogCreateSuccess }) => {
   );
 };
 
-BlogCreatePopup.propTypes = {
+BlogFormPopup.propTypes = {
   onClose: PropTypes.func.isRequired,
-  onBlogCreateSuccess: PropTypes.func.isRequired,
+  onSuccess: PropTypes.func.isRequired,
+  blog: PropTypes.shape({
+    id: PropTypes.string,
+    title: PropTypes.string,
+    content: PropTypes.string,
+  }),
 };
 
-export default BlogCreatePopup;
+export default BlogFormPopup;

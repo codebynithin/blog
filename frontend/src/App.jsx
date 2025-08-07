@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Dashboard from './components/Dashboard';
+import BlogDetail from './components/BlogDetail';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -36,17 +43,32 @@ function App() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header
-        user={user}
-        onLoginSuccess={handleLoginSuccess}
-        onLogout={handleLogout}
-      />
-      <main className="flex-1">
-        <Dashboard user={user} />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <div className="flex flex-col min-h-screen">
+        <Header
+          user={user}
+          onLoginSuccess={handleLoginSuccess}
+          onLogout={handleLogout}
+        />
+        <main className="flex-1">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Dashboard
+                  user={user}
+                  onBlogCreateSuccess={handleLoginSuccess}
+                  onBlogUpdateSuccess={handleLoginSuccess}
+                />
+              }
+            />
+            <Route path="/blog/:slug/:id" element={<BlogDetail />} />
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
