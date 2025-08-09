@@ -62,7 +62,10 @@ function App() {
                 />
               }
             />
-            <Route path="/blog/:slug/:id" element={<BlogDetail />} />
+            <Route
+              path="/blog/:slug/:id"
+              element={<BlogDetail user={user} />}
+            />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </main>

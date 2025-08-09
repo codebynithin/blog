@@ -68,4 +68,5 @@ Thumbs.db
 *.tsbuildinfo
 chrome-profiler-events*.json
 speed-measure-plugin*.json
+uploads/
 

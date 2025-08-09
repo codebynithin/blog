@@ -25,7 +25,7 @@ const BackToBlogs = ({ className = '', variant = 'default' }) => {
         return 'mt-4 relative group inline-block';
       case 'default':
       default:
-        return 'mb-6 relative group inline-block';
+        return 'mb-2 relative group inline-block';
     }
   };
 
@@ -37,7 +37,7 @@ const BackToBlogs = ({ className = '', variant = 'default' }) => {
       >
         <ChevronLeft className="mr-1" />
       </button>
-      <div className="absolute left-1/2 -translate-x-1/2 mt-2 hidden group-hover:block bg-black text-white text-sm whitespace-nowrap rounded px-2 py-1 z-10">
+      <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 hidden group-hover:block bg-black text-white text-sm whitespace-nowrap rounded px-2 py-1 z-10">
         Back to Blogs
       </div>
     </span>

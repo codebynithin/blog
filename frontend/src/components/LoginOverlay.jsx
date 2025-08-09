@@ -28,7 +28,7 @@ const LoginOverlay = ({ onClose, onLoginSuccess }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-      <div className="bg-white p-8 rounded-lg text-black">
+      <div className="bg-white p-4 rounded-lg text-black w-[80vw] max-w-[420px]">
         <h2 className="text-2xl font-bold mb-4">Login</h2>
         {error && <p className="text-red-500 mb-4">{error}</p>}
         <form onSubmit={handleSubmit}>

@@ -12,11 +12,18 @@ connectDB();
 const PORT = process.env.PORT;
 const authRoutes = require('./routes/authRoutes');
 const blogRoutes = require('./routes/blogRoutes');
+const uploadRoutes = require('./routes/uploadRoutes');
 
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from the uploads directory
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// API routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/blog', blogRoutes);
+app.use('/api/v1/upload', uploadRoutes);
 app.use('/api/v1', swaggerConfig.serve, swaggerConfig.setup);
 
 app.listen(PORT, () => {

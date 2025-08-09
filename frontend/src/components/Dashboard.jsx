@@ -133,18 +133,41 @@ const Dashboard = ({ user, onBlogCreateSuccess, onBlogUpdateSuccess }) => {
           {blogs.map((blog) => (
             <div
               key={blog.id}
-              className="blog-item w-full flex flex-col bg-white p-4 rounded-lg text-black relative border border-gray-200 transition cursor-pointer hover:shadow-md"
-              onClick={() => {
-                handleBlogClick(blog);
-              }}
+              className="blog-item w-full flex flex-col bg-white p-4 rounded-lg text-black relative border border-gray-200 transition hover:shadow-md"
             >
-              <h2 className="text-2xl font-bold mb-4">{blog.title}</h2>
               <div
-                className="prose prose-sm max-w-none"
-                dangerouslySetInnerHTML={{
-                  __html: md.render(blog.content),
-                }}
-              />
+                className="flex-1 cursor-pointer"
+                onClick={() => handleBlogClick(blog)}
+              >
+                {blog.banner && view === 'grid' && (
+                  <div className="mb-4 h-40 overflow-hidden rounded">
+                    <img
+                      src={blog.banner.replace('-banner', '-thumbnail')}
+                      alt="Blog thumbnail"
+                      className="w-full h-full object-cover transition-transform hover:scale-105"
+                    />
+                  </div>
+                )}
+                {blog.banner && view === 'list' && (
+                  <div className="float-left mr-4 mb-2 h-20 w-20 overflow-hidden rounded">
+                    <img
+                      src={blog.banner.replace('-banner', '-thumbnail')}
+                      alt="Blog thumbnail"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                <h2 className="text-2xl font-bold mb-4">{blog.title}</h2>
+                <div
+                  className="prose prose-sm max-w-none"
+                  dangerouslySetInnerHTML={{
+                    __html: md.render(blog.content),
+                  }}
+                />
+                <p className="text-xs text-gray-500 mt-2">
+                  Author: {blog.author?.name}
+                </p>
+              </div>
               {user && (
                 <span>
                   <span
