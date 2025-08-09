@@ -15,6 +15,6 @@ npm run build
 
 echo "📂 Copying client build to backend public directory..."
 
-cp -r build /var/www/blog
+cp -r build/* /var/www/blog
 
 echo "✅ Client deployment complete."
