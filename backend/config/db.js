@@ -7,7 +7,13 @@ const connectDB = async () => {
       uri += `${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@`;
     }
 
-    uri += `${process.env.MONGO_HOST}:${process.env.MONGO_PORT}/${process.env.MONGO_DATABASE}`;
+    uri += process.env.MONGO_HOST;
+
+    if (process.env.MONGO_PORT) {
+      uri += `:${process.env.MONGO_PORT}`;
+    }
+
+    uri += `/${process.env.MONGO_DATABASE}`;
 
     await mongoose.connect(uri);
   } catch (err) {
