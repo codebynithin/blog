@@ -13,13 +13,14 @@
   "description": "",
   "dependencies": {
     "bcryptjs": "~2.4.3",
+    "compression": "~1.8.1",
     "cors": "~2.8.5",
     "dotenv": "~16.0.3",
     "express": "~5.1.0",
     "jsonwebtoken": "~9.0.2",
     "mongoose": "~8.17.0",
-    "multer": "^2.0.2",
-    "sharp": "^0.34.3",
+    "multer": "~2.0.2",
+    "sharp": "~0.34.3",
     "swagger-jsdoc": "~6.2.8",
     "swagger-ui-express": "~5.0.1"
   }

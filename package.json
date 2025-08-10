@@ -6,7 +6,7 @@
   "author": "Nithin V<mails2nithin@gmail.com>",
   "license": "ISC",
   "scripts": {
-    "start": "node backend/server.js",
+    "start": "node backend/server.js --env production",
     "start:dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
     "server:dev": "nodemon backend/server.js",
     "client:dev": "npm run dev --prefix frontend"

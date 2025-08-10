@@ -5,6 +5,7 @@ const connectDB = require('./config/db');
 const cors = require('cors');
 const swaggerConfig = require('./config/swagger');
 const app = express();
+const compression = require('compression');
 
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 connectDB();
@@ -16,6 +17,7 @@ const uploadRoutes = require('./routes/uploadRoutes');
 
 app.use(cors());
 app.use(express.json());
+app.use(compression());
 
 // Serve static files from the uploads directory
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));

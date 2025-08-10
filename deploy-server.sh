@@ -11,6 +11,6 @@ npm install
 
 echo "🚀 Restarting PM2 server..."
 
-pm2 restart blog-backend || pm2 start server.js --name blog-backend
+pm2 restart blog-backend --env production || pm2 start server.js --name blog-backend --env production
 
 echo "✅ Server deployment complete."
