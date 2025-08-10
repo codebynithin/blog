@@ -1,23 +1,22 @@
 const mongoose = require('mongoose');
+const config = require('./config');
+
 const connectDB = async () => {
   try {
-    let uri = `${process.env.MONGO_SCHEME}://`;
+    let uri = `${config.mongo.scheme}://`;
 
-    if (process.env.MONGO_USERNAME && process.env.MONGO_PASSWORD) {
-      uri += `${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@`;
+    if (config.mongo.username && config.mongo.password) {
+      uri += `${config.mongo.username}:${config.mongo.password}@`;
     }
 
-    uri += process.env.MONGO_HOST;
-
-    if (process.env.MONGO_PORT) {
-      uri += `:${process.env.MONGO_PORT}`;
-    }
-
-    uri += `/${process.env.MONGO_DATABASE}`;
+    uri += `${config.mongo.host}/${config.mongo.database}`;
 
     await mongoose.connect(uri);
+    console.log(
+      `MongoDB Connected: ${config.mongo.host}/${config.mongo.database}`,
+    );
   } catch (err) {
-    console.error(err.message);
+    console.error('MongoDB connection error:', err.message);
     process.exit(1);
   }
 };

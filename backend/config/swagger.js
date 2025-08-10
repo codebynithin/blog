@@ -1,6 +1,7 @@
 const swaggerJsdoc = require('swagger-jsdoc');
 const swaggerUi = require('swagger-ui-express');
 const path = require('path');
+const config = require('./config');
 
 const options = {
   definition: {
@@ -16,8 +17,14 @@ const options = {
     },
     servers: [
       {
-        url: 'http://localhost:5000',
-        description: 'Development server',
+        url:
+          process.env.NODE_ENV === 'production'
+            ? 'https://blog.codebynithin.com'
+            : `http://localhost:${config.port}`,
+        description:
+          process.env.NODE_ENV === 'production'
+            ? 'Production server'
+            : 'Development server',
       },
     ],
     components: {
