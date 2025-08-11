@@ -59,9 +59,9 @@ if (isProduction) {
     config.jwt.secret = process.env.PROD_JWT_SECRET;
   }
 
-  console.log('Running in production mode');
+  console.log('Running in production mode...');
 } else {
-  console.log('Running in development mode');
+  console.log('Running in development mode...');
 }
 
 module.exports = config;

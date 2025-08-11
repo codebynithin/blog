@@ -1,10 +1,6 @@
 const express = require('express');
 const path = require('path');
-const connectDB = require('./config/db');
 const cors = require('cors');
-const swaggerConfig = require('./config/swagger');
-const config = require('./config/config');
-const app = express();
 const compression = require('compression');
 
 if (
@@ -13,6 +9,12 @@ if (
 ) {
   process.env.NODE_ENV = 'production';
 }
+
+const config = require('./config/config');
+const swaggerConfig = require('./config/swagger');
+const connectDB = require('./config/db');
+
+const app = express();
 
 connectDB();
 
