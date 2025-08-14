@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const sharp = require('sharp');
 
-const uploadsDir = path.join(__dirname, '../uploads');
+const uploadsDir = path.join(__dirname, '../../frontend/public/uploads');
 const bannerDir = path.join(uploadsDir, 'banners');
 const thumbnailDir = path.join(uploadsDir, 'thumbnails');
 
@@ -20,7 +20,7 @@ const storage = multer.diskStorage({
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
     const ext = path.extname(file.originalname);
-    cb(null, 'image-' + uniqueSuffix + ext);
+    cb(null, uniqueSuffix + ext);
   },
 });
 
@@ -50,14 +50,14 @@ const processImages = async (req, res, next) => {
     const filePath = req.file.path;
     const fileExt = path.extname(filename);
     const fileNameWithoutExt = path.basename(filename, fileExt);
-    const bannerFilename = `${fileNameWithoutExt}-banner${fileExt}`;
+    const bannerFilename = `${fileNameWithoutExt}${fileExt}`;
     const bannerPath = path.join(bannerDir, bannerFilename);
 
     await sharp(filePath)
       .resize({ width: 1200, withoutEnlargement: true })
       .toFile(bannerPath);
 
-    const thumbnailFilename = `${fileNameWithoutExt}-thumbnail${fileExt}`;
+    const thumbnailFilename = `${fileNameWithoutExt}${fileExt}`;
     const thumbnailPath = path.join(thumbnailDir, thumbnailFilename);
 
     await sharp(filePath)

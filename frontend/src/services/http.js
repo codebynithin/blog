@@ -43,7 +43,7 @@ export async function apiFetch(input, init) {
     window.location.hostname === 'localhost' &&
     url.startsWith('/api/v1')
   ) {
-    url = `http://localhost:5000${url}`;
+    url = `http://localhost:5500${url}`;
   }
 
   const isNoAuthUrl = noAuthUrls.some((noAuthUrl) => {

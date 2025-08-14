@@ -9,7 +9,7 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const isProduction = process.env.NODE_ENV === 'production';
 const config = {
-  port: process.env.PORT || 5000,
+  port: process.env.PORT,
   mongo: {
     scheme: process.env.MONGO_SCHEME,
     host: process.env.MONGO_HOST,
@@ -24,13 +24,13 @@ const config = {
   cors: {
     origin: isProduction
       ? 'https://blog.codebynithin.com'
-      : 'http://localhost:3000',
+      : 'http://localhost:4200',
     credentials: true,
   },
   api: {
     baseUrl: isProduction
       ? 'https://blog.codebynithin.com/api/v1'
-      : `http://localhost:${process.env.PORT || 5000}/api/v1`,
+      : `http://localhost:${process.env.PORT}/api/v1`,
   },
 };
 
